@@ -1,28 +1,25 @@
 // Sell a Comb to a Bald Man in One Line — make.fun bounty
 // Writes exactly one sales line to /output/entry.txt.
 //
-// The line: "Alarm clock for a rooster — $14, because 4 a.m. keeps sneaking up on him."
-// (73 chars)
+// The line: "Alarm clock for a rooster — $14, billed to the farmer, who's been oversleeping since 2019."
+// (90 chars)
 //
-// Two beats, dead straight. Beat 1 is the absurd pair itself: a rooster IS
-// nature's alarm clock, so selling him one is the comb-to-a-bald-man
-// mismatch with a fresh pair, plus a real price ($14) so it reads as an
-// offer, not a joke explaining itself. Beat 2 is the payoff, and the
-// number is saved for it: 4 a.m. — the very hour that defines the rooster —
-// keeps sneaking up ON HIM. The timekeeper is time's victim; the premise
-// escalates instead of being denied. The laugh lands in the last words,
-// and every word earns its place inside 199 characters.
-//
-// Revision (tested after first run, kept the line): two alternate tails
-// were weighed — "...because 4 a.m. keeps showing up first." (ends on a
-// content word, but "first" needs a half-beat to parse) and "...because
-// 4 a.m. keeps ambushing him." (punchier verb, but ends on the pronoun).
-// "Keeps sneaking up on him" won: instant-visual, no parse lag, and the
-// ongoing "keeps" makes the humiliation happen every morning.
+// v2 (revision of the 73-char v1, per mock judge: SKIP 18/25, duel 0-3).
+// v1's tail — "because 4 a.m. keeps sneaking up on him" — was telegraphed
+// irony ending on a pronoun, with an inert $14. v2 keeps the rooster but
+// flips the roles for real. Beat 1 is the pitch: alarm clock, rooster,
+// $14. Beat 2 is the reversal: the bill goes to the FARMER — the man the
+// rooster is supposed to wake — because he is the one oversleeping, since
+// 2019. The waker now sells the waking to the sleeper, and the sleeper
+// pays. The price is no longer decoration: "$14, billed to the farmer" is
+// the joke's engine (who pays is the punch), and the line lands on a
+// concrete number, "2019", that no reader can guess from the setup — cover
+// the tail and nobody predicts "oversleeping since 2019". Two beats, dead
+// straight, every word tied to this buyer and this product.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const LINE = "Alarm clock for a rooster — $14, because 4 a.m. keeps sneaking up on him.";
+const LINE = "Alarm clock for a rooster — $14, billed to the farmer, who's been oversleeping since 2019.";
 
 // Hard gate: the competition allows at most 199 characters on one line.
 // Refuse to write anything invalid rather than emit a losing entry.
